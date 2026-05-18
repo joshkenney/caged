@@ -1,0 +1,48 @@
+.chip {
+  width: 100%;
+  max-width: 96px;
+  margin: 0 auto;
+  display: block;
+  padding: 9px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--unset-bg);
+  color: var(--ink-faint);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.yes {
+  background: var(--yes-bg);
+  color: var(--yes);
+  border-color: var(--yes);
+}
+
+.progress {
+  background: var(--progress-bg);
+  color: var(--progress);
+  border-color: var(--progress);
+}
+
+.disabled {
+  cursor: not-allowed;
+  background: transparent;
+  border: 1px dashed var(--line);
+  color: var(--ink-faint);
+  opacity: 0.5;
+}
+
+.disabled:hover {
+  transform: none;
+  border-color: var(--line);
+}

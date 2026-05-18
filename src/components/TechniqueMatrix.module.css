@@ -1,0 +1,54 @@
+.wrap {
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.matrix {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  min-width: 600px;
+}
+
+.matrix th,
+.matrix td {
+  text-align: center;
+  padding: 0;
+}
+
+.matrix thead th {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  padding: 12px 8px;
+  font-weight: 500;
+  background: transparent;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.matrix thead th.rowLabelCol {
+  text-align: left;
+  width: 180px;
+}
+
+.matrix tbody td.rowLabel {
+  text-align: left;
+  font-size: 14px;
+  color: var(--ink);
+  padding: 10px 12px 10px 4px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+  width: 180px;
+}
+
+.matrix tbody td.cell {
+  padding: 6px 5px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.matrix tbody tr:last-child td {
+  border-bottom: none;
+}

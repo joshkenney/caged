@@ -1,0 +1,46 @@
+.legend {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px 24px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+
+.swatchUnset {
+  background: var(--unset-bg);
+}
+
+.swatchProgress {
+  background: var(--progress-bg);
+  border-color: var(--progress);
+}
+
+.swatchYes {
+  background: var(--yes-bg);
+  border-color: var(--yes);
+}
+
+.note {
+  margin-left: auto;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}

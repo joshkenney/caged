@@ -1,0 +1,84 @@
+.overall {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.ringTrack {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 8;
+}
+
+.ringFill {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 50% 50%;
+  transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ringPct {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 500;
+  fill: var(--ink);
+  font-variation-settings: "opsz" 144;
+}
+
+.ringLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  fill: var(--ink-faint);
+  letter-spacing: 0.12em;
+}
+
+.stats {
+  flex: 1;
+}
+
+.statRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.statRow:last-child {
+  border-bottom: none;
+}
+
+.statLabel {
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.statDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dotYes {
+  background: var(--yes);
+}
+
+.dotProgress {
+  background: var(--progress);
+}
+
+.dotUnset {
+  background: var(--line-strong);
+}
+
+.statVal {
+  font-family: var(--font-mono);
+  color: var(--ink);
+  font-weight: 500;
+}

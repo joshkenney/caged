@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAGED Filing Cabinet — Proficiency Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --surface: #ffffff;
+    --ink: #1a1a1a;
+    --ink-soft: #4a4a4a;
+    --ink-faint: #8a8a85;
+    --line: #e8e7e0;
+    --line-strong: #d4d3cc;
+
+    --yes: #2d6a4f;
+    --yes-bg: #e8f3ec;
+    --progress: #c47d2c;
+    --progress-bg: #fbf0df;
+    --no: #a83232;
+    --no-bg: #f5e3e3;
+    --unset-bg: #f3f2ec;
+
+    --accent: #1a3a5c;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    --shadow-sm: 0 1px 2px rgba(20, 20, 15, 0.04), 0 1px 1px rgba(20, 20, 15, 0.03);
+    --shadow-md: 0 4px 12px rgba(20, 20, 15, 0.06), 0 2px 4px rgba(20, 20, 15, 0.04);
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding: 0 0 80px;
+  }
+
+  /* ============ HEADER ============ */
+  .site-header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 14px;
+    font-variation-settings: "opsz" 144;
+  }
+  .lede {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 620px;
+    line-height: 1.55;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 28px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .student-name-input {
+    font-family: var(--font-body);
+    font-size: 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    min-width: 220px;
+    transition: border-color 0.15s;
+  }
+  .student-name-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .student-name-input::placeholder {
+    color: var(--ink-faint);
+  }
+  .btn {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .btn:hover {
+    border-color: var(--ink);
+    background: var(--bg);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+  .last-saved {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    margin-left: auto;
+  }
+
+  /* ============ DASHBOARD ============ */
+  .dashboard {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 32px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 32px;
+  }
+  @media (max-width: 880px) {
+    .dashboard { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 28px 28px 24px;
+  }
+  .panel-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+    font-variation-settings: "opsz" 60;
+  }
+  .panel-subtitle {
+    font-size: 13px;
+    color: var(--ink-faint);
+    margin-bottom: 24px;
+  }
+
+  /* Overall ring + stats */
+  .overall {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .overall-ring {
+    flex-shrink: 0;
+  }
+  .ring-track { fill: none; stroke: var(--line); stroke-width: 8; }
+  .ring-fill {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 8;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .ring-pct {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 500;
+    fill: var(--ink);
+    font-variation-settings: "opsz" 144;
+  }
+  .ring-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    fill: var(--ink-faint);
+    letter-spacing: 0.12em;
+  }
+  .overall-stats { flex: 1; }
+  .stat-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .stat-row:last-child { border-bottom: none; }
+  .stat-label { color: var(--ink-soft); display: flex; align-items: center; gap: 10px; }
+  .stat-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block;
+  }
+  .stat-dot.yes { background: var(--yes); }
+  .stat-dot.progress { background: var(--progress); }
+  .stat-dot.no { background: var(--no); }
+  .stat-dot.unset { background: var(--line-strong); }
+  .stat-val { font-family: var(--font-mono); color: var(--ink); font-weight: 500; }
+
+  /* Shape bars */
+  .shape-bars { display: flex; flex-direction: column; gap: 14px; }
+  .shape-bar {
+    display: grid;
+    grid-template-columns: 110px 1fr 56px;
+    align-items: center;
+    gap: 14px;
+  }
+  .shape-bar-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .shape-bar-track {
+    height: 22px;
+    background: var(--unset-bg);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .shape-bar-yes, .shape-bar-progress, .shape-bar-no {
+    height: 100%;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .shape-bar-yes { background: var(--yes); }
+  .shape-bar-progress { background: var(--progress); }
+  .shape-bar-no { background: var(--no); opacity: 0.35; }
+  .shape-bar-pct {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    text-align: right;
+  }
+  .shape-bar-pct .denom {
+    color: var(--ink-faint);
+    font-weight: 400;
+  }
+
+  /* ============ CATEGORY CARDS ============ */
+  .categories {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 32px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .category {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .category:hover { border-color: var(--line-strong); }
+  .category-header {
+    padding: 22px 28px;
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 24px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .category-header:hover { background: rgba(0,0,0,0.015); }
+  .category-title-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .category-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    font-variation-settings: "opsz" 60;
+  }
+  .category-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+
+  /* mini ring for each category */
+  .mini-ring {
+    flex-shrink: 0;
+  }
+  .mini-ring .ring-fill { stroke: var(--accent); stroke-width: 6; }
+  .mini-ring .ring-track { stroke-width: 6; }
+  .mini-ring-pct {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 500;
+    fill: var(--ink);
+    font-variation-settings: "opsz" 60;
+  }
+
+  .toggle-icon {
+    width: 28px; height: 28px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink-faint);
+    transition: transform 0.25s;
+  }
+  .category.open .toggle-icon { transform: rotate(180deg); }
+
+  .category-body {
+    display: none;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+    padding: 20px 28px 28px;
+  }
+  .category.open .category-body { display: block; }
+
+  /* matrix */
+  .matrix-wrap { overflow-x: auto; padding-bottom: 4px; }
+  .matrix {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    min-width: 600px;
+  }
+  .matrix th, .matrix td {
+    text-align: center;
+    padding: 0;
+  }
+  .matrix thead th {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    padding: 12px 8px;
+    font-weight: 500;
+    background: transparent;
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .matrix thead th.row-label-col {
+    text-align: left;
+    width: 180px;
+  }
+  .matrix tbody td.row-label {
+    text-align: left;
+    font-size: 14px;
+    color: var(--ink);
+    padding: 10px 12px 10px 4px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--line);
+    width: 180px;
+  }
+  .matrix tbody td.cell {
+    padding: 6px 5px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .matrix tbody tr:last-child td { border-bottom: none; }
+
+  /* state chip */
+  .chip {
+    width: 100%;
+    max-width: 96px;
+    margin: 0 auto;
+    display: block;
+    padding: 9px 4px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--unset-bg);
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 500;
+  }
+  .chip:hover {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .chip.yes {
+    background: var(--yes-bg);
+    color: var(--yes);
+    border-color: var(--yes);
+  }
+  .chip.progress {
+    background: var(--progress-bg);
+    color: var(--progress);
+    border-color: var(--progress);
+  }
+  .chip.no {
+    background: var(--no-bg);
+    color: var(--no);
+    border-color: var(--no);
+  }
+  .chip.disabled {
+    cursor: not-allowed;
+    background: transparent;
+    border: 1px dashed var(--line);
+    color: var(--ink-faint);
+    opacity: 0.5;
+  }
+  .chip.disabled:hover { transform: none; border-color: var(--line); }
+
+  /* category breakdown bar */
+  .category-bar {
+    margin-top: 18px;
+    height: 6px;
+    background: var(--unset-bg);
+    border-radius: 3px;
+    overflow: hidden;
+    display: flex;
+  }
+  .category-bar div { height: 100%; transition: width 0.5s; }
+  .cb-yes { background: var(--yes); }
+  .cb-progress { background: var(--progress); }
+  .cb-no { background: var(--no); }
+
+  .category-summary {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .category-summary span strong {
+    color: var(--ink-soft);
+    font-weight: 500;
+  }
+
+  /* legend */
+  .legend {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px 24px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .legend-swatch {
+    width: 14px; height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+  }
+  .legend-swatch.unset { background: var(--unset-bg); }
+  .legend-swatch.no { background: var(--no-bg); border-color: var(--no); }
+  .legend-swatch.progress { background: var(--progress-bg); border-color: var(--progress); }
+  .legend-swatch.yes { background: var(--yes-bg); border-color: var(--yes); }
+  .legend-note {
+    margin-left: auto;
+    text-transform: none;
+    letter-spacing: 0.02em;
+  }
+
+  /* footer hint */
+  .footer-note {
+    max-width: 1200px;
+    margin: 24px auto 0;
+    padding: 0 32px;
+    font-size: 12px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+  }
+
+  /* fade-in for category body */
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .category.open .category-body {
+    animation: slideDown 0.28s ease-out;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="eyebrow">Curriculum Audit · CAGED System</div>
+  <h1>The Filing Cabinet</h1>
+  <p class="lede">A self-assessment of your proficiency across every essential technique and every CAGED shape. Tap each cell to mark your level. Your progress saves automatically.</p>
+  <div class="header-actions">
+    <input type="text" class="student-name-input" id="studentName" placeholder="Your name (optional)" />
+    <button class="btn" id="exportBtn">Export results</button>
+    <button class="btn" id="resetBtn">Reset</button>
+    <span class="last-saved" id="lastSaved"></span>
+  </div>
+</header>
+
+<section class="dashboard">
+  <div class="panel">
+    <div class="panel-title">Overall Proficiency</div>
+    <div class="panel-subtitle">Weighted across all techniques and shapes</div>
+    <div class="overall">
+      <svg class="overall-ring" width="140" height="140" viewBox="0 0 140 140">
+        <circle class="ring-track" cx="70" cy="70" r="60" />
+        <circle class="ring-fill" id="overallRingFill" cx="70" cy="70" r="60"
+                stroke-dasharray="377" stroke-dashoffset="377" />
+        <text class="ring-pct" id="overallPct" x="70" y="74" text-anchor="middle">0%</text>
+        <text class="ring-label" x="70" y="94" text-anchor="middle">PROFICIENCY</text>
+      </svg>
+      <div class="overall-stats" id="overallStats">
+        <!-- populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title">Essential Technique</div>
+    <div class="panel-subtitle">Scales, 7th chords, triads, and arpeggios by shape</div>
+    <div class="shape-bars" id="essentialShapeBars"></div>
+  </div>
+</section>
+
+<section class="dashboard" style="padding-top: 0;">
+  <div class="panel" style="grid-column: 1 / -1;">
+    <div class="panel-title">More Technique</div>
+    <div class="panel-subtitle">Shell chords, diminished 7th chords, and extended chords by shape</div>
+    <div class="shape-bars" id="moreShapeBars"></div>
+  </div>
+</section>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-swatch unset"></div>Not yet rated</div>
+  <div class="legend-item"><div class="legend-swatch progress"></div>In progress</div>
+  <div class="legend-item"><div class="legend-swatch yes"></div>Know it</div>
+  <span class="legend-note">Tap any cell to cycle through states · In-progress counts as half credit</span>
+</div>
+
+<section class="categories" id="categories"></section>
+
+<p class="footer-note">
+  Your responses are saved in your browser only — they don't leave this page. Use <strong>Export results</strong> to download a snapshot you can share with your mentor.
+</p>
+
+<script>
+// ============ DATA MODEL ============
+// Each category has its own column set since not all techniques use full CAGED
+// "x" in shapes means: this row × this column does not exist (e.g. Major Pentatonic has no A-Proper)
+// Format: { rowName: ['x', '', '', ...] } where 'x' = unavailable cell
+
+const CATEGORIES = [
+  {
+    id: 'scales',
+    name: 'Scales',
+    group: 'essential',
+    columns: ['C Shape', 'A Shape', 'A Shape Proper', 'G Shape', 'E Shape', 'E Shape Proper', 'D Shape'],
+    rows: [
+      { name: 'Major',             unavailable: [] },
+      { name: 'Major Pentatonic',  unavailable: [2, 5] },
+      { name: 'Minor Pentatonic',  unavailable: [2, 5] },
+      { name: 'Minor',             unavailable: [] },
+      { name: 'Mixolydian',        unavailable: [] },
+      { name: 'Dorian',            unavailable: [] },
+      { name: 'Lydian',            unavailable: [] },
+      { name: 'Phrygian',          unavailable: [] },
+      { name: 'Locrian',           unavailable: [] }
+    ]
+  },
+  {
+    id: 'seventh_chords',
+    name: '7th Chords',
+    group: 'essential',
+    columns: ['C Shape', 'A Shape', 'G Shape', 'E Shape', 'D Shape'],
+    rows: [
+      { name: 'Major 7',     unavailable: [] },
+      { name: 'Dominant 7',  unavailable: [] },
+      { name: 'Minor 7',     unavailable: [] },
+      { name: 'Minor 7(b5)', unavailable: [] }
+    ]
+  },
+  {
+    id: 'triads',
+    name: 'Triads',
+    group: 'essential',
+    columns: ['GBE Triads', 'DGB Triads', 'ADG Triads', 'EAD Triads'],
+    rows: [
+      { name: 'Major',      unavailable: [] },
+      { name: 'Minor',      unavailable: [] },
+      { name: 'Diminished', unavailable: [] }
+    ]
+  },
+  {
+    id: 'arpeggios',
+    name: 'Arpeggios',
+    group: 'essential',
+    columns: ['C Shape', 'A Shape', 'A Shape Proper', 'G Shape', 'E Shape', 'E Shape Proper', 'D Shape'],
+    rows: [
+      { name: 'Major',       unavailable: [] },
+      { name: 'Minor',       unavailable: [] },
+      { name: 'Diminished',  unavailable: [2, 5] },
+      { name: 'Major 7',     unavailable: [] },
+      { name: 'Dominant 7',  unavailable: [] },
+      { name: 'Minor 7',     unavailable: [] },
+      { name: 'Minor 7(b5)', unavailable: [] }
+    ]
+  },
+  {
+    id: 'shell_chords',
+    name: 'Shell Chords',
+    group: 'more',
+    columns: ['E String Root', 'A String Root'],
+    rows: [
+      { name: 'Major 7',     unavailable: [] },
+      { name: 'Dominant 7',  unavailable: [] },
+      { name: 'Minor 7',     unavailable: [] },
+      { name: 'Minor 7(b5)', unavailable: [] }
+    ]
+  },
+  {
+    id: 'dim7',
+    name: 'Diminished 7th Chords',
+    group: 'more',
+    columns: ['E String Root', 'A String Root', 'D String Root'],
+    rows: [
+      { name: 'Diminished 7', unavailable: [] }
+    ]
+  },
+  {
+    id: 'extended',
+    name: 'Extended Chords',
+    group: 'more',
+    columns: ['C Shape', 'A Shape', 'G Shape', 'E Shape', 'D Shape'],
+    rows: [
+      { name: 'Major 9',         unavailable: [] },
+      { name: 'Major 6/9',       unavailable: [] },
+      { name: 'Major 13',        unavailable: [] },
+      { name: 'Major 7(#11)',    unavailable: [] },
+      { name: 'Dominant 9',      unavailable: [] },
+      { name: 'Dominant 13',     unavailable: [] },
+      { name: 'Dominant Sus',    unavailable: [] },
+      { name: 'Dominant 7(#11)', unavailable: [] },
+      { name: 'Minor 9',         unavailable: [] },
+      { name: 'Minor 6/9',       unavailable: [] },
+      { name: 'Minor 11',        unavailable: [] },
+      { name: 'Minor 13',        unavailable: [] }
+    ]
+  }
+];
+
+const STATES = ['unset', 'progress', 'yes'];
+const STATE_LABELS = { unset: '—', progress: 'In progress', yes: 'Know it' };
+const STATE_WEIGHTS = { unset: 0, progress: 0.5, yes: 1 };
+
+const STORAGE_KEY = 'caged-filing-cabinet-v1';
+const NAME_KEY = 'caged-filing-cabinet-name-v1';
+
+// ============ STATE ============
+let state = {}; // { catId: { 'rowName|colIdx': 'yes' | 'no' | 'progress' | 'unset' } }
+let openCategories = new Set();
+
+function makeKey(rowName, colIdx) { return `${rowName}|${colIdx}`; }
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = JSON.parse(raw);
+  } catch (e) { state = {}; }
+  CATEGORIES.forEach(c => { if (!state[c.id]) state[c.id] = {}; });
+
+  // Migrate legacy "no" values to unset (cleanup from earlier version)
+  Object.keys(state).forEach(catId => {
+    Object.keys(state[catId]).forEach(key => {
+      if (state[catId][key] === 'no') delete state[catId][key];
+    });
+  });
+
+  const name = localStorage.getItem(NAME_KEY);
+  if (name) document.getElementById('studentName').value = name;
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    const now = new Date();
+    const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    document.getElementById('lastSaved').textContent = `Saved · ${time}`;
+  } catch (e) {}
+}
+
+function getCellState(catId, rowName, colIdx) {
+  return state[catId]?.[makeKey(rowName, colIdx)] || 'unset';
+}
+
+function setCellState(catId, rowName, colIdx, value) {
+  if (!state[catId]) state[catId] = {};
+  if (value === 'unset') delete state[catId][makeKey(rowName, colIdx)];
+  else state[catId][makeKey(rowName, colIdx)] = value;
+  saveState();
+}
+
+function cycleState(current) {
+  const idx = STATES.indexOf(current);
+  return STATES[(idx + 1) % STATES.length];
+}
+
+// ============ AGGREGATION ============
+function getCategoryStats(cat) {
+  let total = 0, yes = 0, progress = 0, unset = 0;
+  cat.rows.forEach(row => {
+    cat.columns.forEach((_, colIdx) => {
+      if (row.unavailable.includes(colIdx)) return;
+      total++;
+      const s = getCellState(cat.id, row.name, colIdx);
+      if (s === 'yes') yes++;
+      else if (s === 'progress') progress++;
+      else unset++;
+    });
+  });
+  const score = total === 0 ? 0 : (yes + progress * 0.5) / total;
+  return { total, yes, progress, unset, score };
+}
+
+function getOverallStats() {
+  let total = 0, yes = 0, progress = 0, unset = 0;
+  CATEGORIES.forEach(cat => {
+    const s = getCategoryStats(cat);
+    total += s.total; yes += s.yes; progress += s.progress; unset += s.unset;
+  });
+  const score = total === 0 ? 0 : (yes + progress * 0.5) / total;
+  return { total, yes, progress, unset, score };
+}
+
+// Per-shape stats, filtered by which categories to include (essential vs more)
+function getShapeStats(groupFilter) {
+  const shapeMap = new Map();
+  CATEGORIES.forEach(cat => {
+    if (groupFilter && cat.group !== groupFilter) return;
+    cat.columns.forEach((colLabel, colIdx) => {
+      if (!shapeMap.has(colLabel)) {
+        shapeMap.set(colLabel, { total: 0, yes: 0, progress: 0, unset: 0 });
+      }
+      const s = shapeMap.get(colLabel);
+      cat.rows.forEach(row => {
+        if (row.unavailable.includes(colIdx)) return;
+        s.total++;
+        const cellState = getCellState(cat.id, row.name, colIdx);
+        if (cellState === 'yes') s.yes++;
+        else if (cellState === 'progress') s.progress++;
+        else s.unset++;
+      });
+    });
+  });
+  return shapeMap;
+}
+
+// ============ RENDER ============
+function renderDashboard() {
+  const overall = getOverallStats();
+  const pct = Math.round(overall.score * 100);
+
+  // ring
+  document.getElementById('overallPct').textContent = `${pct}%`;
+  const circumference = 2 * Math.PI * 60;
+  const offset = circumference * (1 - overall.score);
+  document.getElementById('overallRingFill').setAttribute('stroke-dashoffset', offset);
+
+  // stats
+  const statsEl = document.getElementById('overallStats');
+  statsEl.innerHTML = `
+    <div class="stat-row"><span class="stat-label"><span class="stat-dot yes"></span>Know it</span><span class="stat-val">${overall.yes} / ${overall.total}</span></div>
+    <div class="stat-row"><span class="stat-label"><span class="stat-dot progress"></span>In progress</span><span class="stat-val">${overall.progress} / ${overall.total}</span></div>
+    <div class="stat-row"><span class="stat-label"><span class="stat-dot unset"></span>Not yet rated</span><span class="stat-val">${overall.unset} / ${overall.total}</span></div>
+  `;
+
+  renderShapeBars('essentialShapeBars', getShapeStats('essential'));
+  renderShapeBars('moreShapeBars', getShapeStats('more'));
+}
+
+function renderShapeBars(elId, shapeMap) {
+  const el = document.getElementById(elId);
+  const preferredOrder = ['C Shape', 'A Shape', 'A Shape Proper', 'G Shape', 'E Shape', 'E Shape Proper', 'D Shape',
+                          'GBE Triads', 'DGB Triads', 'ADG Triads', 'EAD Triads',
+                          'E String Root', 'A String Root', 'D String Root'];
+  const orderedShapes = [...shapeMap.keys()].sort((a,b) => {
+    const ai = preferredOrder.indexOf(a), bi = preferredOrder.indexOf(b);
+    return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+  });
+
+  el.innerHTML = orderedShapes.map(shape => {
+    const s = shapeMap.get(shape);
+    const yesPct = (s.yes / s.total) * 100;
+    const progPct = (s.progress / s.total) * 100;
+    const score = (s.yes + s.progress * 0.5) / s.total;
+    return `
+      <div class="shape-bar">
+        <div class="shape-bar-label">${shape}</div>
+        <div class="shape-bar-track">
+          <div class="shape-bar-yes" style="width:${yesPct}%"></div>
+          <div class="shape-bar-progress" style="width:${progPct}%"></div>
+        </div>
+        <div class="shape-bar-pct">${Math.round(score * 100)}%</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderCategories() {
+  const container = document.getElementById('categories');
+  container.innerHTML = CATEGORIES.map(cat => {
+    const stats = getCategoryStats(cat);
+    const pct = Math.round(stats.score * 100);
+    const circumference = 2 * Math.PI * 26;
+    const offset = circumference * (1 - stats.score);
+
+    const yesPct = (stats.yes / stats.total) * 100;
+    const progPct = (stats.progress / stats.total) * 100;
+
+    const isOpen = openCategories.has(cat.id);
+
+    // header
+    let html = `
+      <div class="category ${isOpen ? 'open' : ''}" data-cat="${cat.id}">
+        <div class="category-header" data-toggle="${cat.id}">
+          <div class="category-title-wrap">
+            <div class="category-title">${cat.name}</div>
+            <div class="category-meta">${cat.rows.length} TECHNIQUES × ${cat.columns.length} SHAPES · ${stats.total} CELLS</div>
+          </div>
+          <svg class="mini-ring" width="64" height="64" viewBox="0 0 64 64">
+            <circle class="ring-track" cx="32" cy="32" r="26" />
+            <circle class="ring-fill" cx="32" cy="32" r="26"
+                    stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" />
+            <text class="mini-ring-pct" x="32" y="36" text-anchor="middle">${pct}%</text>
+          </svg>
+          <div class="toggle-icon">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M5 7.5L10 12.5L15 7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="category-body">
+          <div class="matrix-wrap">
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th class="row-label-col"></th>
+                  ${cat.columns.map(c => `<th>${c}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${cat.rows.map(row => `
+                  <tr>
+                    <td class="row-label">${row.name}</td>
+                    ${cat.columns.map((_, colIdx) => {
+                      if (row.unavailable.includes(colIdx)) {
+                        return `<td class="cell"><button class="chip disabled" disabled>—</button></td>`;
+                      }
+                      const s = getCellState(cat.id, row.name, colIdx);
+                      return `<td class="cell">
+                        <button class="chip ${s !== 'unset' ? s : ''}"
+                                data-cat="${cat.id}"
+                                data-row="${row.name}"
+                                data-col="${colIdx}">${s === 'unset' ? '—' : STATE_LABELS[s]}</button>
+                      </td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="category-bar">
+            <div class="cb-yes" style="width:${yesPct}%"></div>
+            <div class="cb-progress" style="width:${progPct}%"></div>
+          </div>
+          <div class="category-summary">
+            <span><strong>${stats.yes}</strong> know it</span>
+            <span><strong>${stats.progress}</strong> in progress</span>
+            <span><strong>${stats.unset}</strong> not yet rated</span>
+          </div>
+        </div>
+      </div>
+    `;
+    return html;
+  }).join('');
+
+  // wire up
+  container.querySelectorAll('[data-toggle]').forEach(el => {
+    el.addEventListener('click', e => {
+      const catId = el.dataset.toggle;
+      if (openCategories.has(catId)) openCategories.delete(catId);
+      else openCategories.add(catId);
+      renderCategories();
+    });
+  });
+
+  container.querySelectorAll('.chip:not(.disabled)').forEach(chip => {
+    chip.addEventListener('click', e => {
+      e.stopPropagation();
+      const catId = chip.dataset.cat;
+      const rowName = chip.dataset.row;
+      const colIdx = parseInt(chip.dataset.col, 10);
+      const current = getCellState(catId, rowName, colIdx);
+      const next = cycleState(current);
+      setCellState(catId, rowName, colIdx, next);
+      renderAll();
+    });
+  });
+}
+
+function renderAll() {
+  renderDashboard();
+  renderCategories();
+}
+
+// ============ EXPORT ============
+function exportResults() {
+  const name = document.getElementById('studentName').value.trim() || 'Anonymous';
+  const date = new Date().toISOString().slice(0, 10);
+  const overall = getOverallStats();
+  const overallPct = Math.round(overall.score * 100);
+
+  let csv = '';
+  csv += `CAGED Filing Cabinet — Proficiency Audit\n`;
+  csv += `Student,${name}\n`;
+  csv += `Date,${date}\n`;
+  csv += `Overall Proficiency,${overallPct}%\n`;
+  csv += `Know it,${overall.yes}\n`;
+  csv += `In progress,${overall.progress}\n`;
+  csv += `Not yet rated,${overall.unset}\n`;
+  csv += `\n`;
+
+  CATEGORIES.forEach(cat => {
+    const stats = getCategoryStats(cat);
+    csv += `${cat.name.toUpperCase()},${cat.columns.join(',')},,Proficiency: ${Math.round(stats.score * 100)}%\n`;
+    cat.rows.forEach(row => {
+      const cells = cat.columns.map((_, colIdx) => {
+        if (row.unavailable.includes(colIdx)) return 'N/A';
+        const s = getCellState(cat.id, row.name, colIdx);
+        return STATE_LABELS[s];
+      });
+      csv += `${row.name},${cells.join(',')}\n`;
+    });
+    csv += `\n`;
+  });
+
+  const preferredOrder = ['C Shape', 'A Shape', 'A Shape Proper', 'G Shape', 'E Shape', 'E Shape Proper', 'D Shape',
+                          'GBE Triads', 'DGB Triads', 'ADG Triads', 'EAD Triads',
+                          'E String Root', 'A String Root', 'D String Root'];
+
+  function writeShapeSection(label, shapeMap) {
+    csv += `${label}\n`;
+    csv += `Shape,Know it,In progress,Not yet rated,Total,Proficiency\n`;
+    const ordered = [...shapeMap.keys()].sort((a,b) => {
+      const ai = preferredOrder.indexOf(a), bi = preferredOrder.indexOf(b);
+      return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+    });
+    ordered.forEach(shape => {
+      const s = shapeMap.get(shape);
+      const pct = Math.round(((s.yes + s.progress * 0.5) / s.total) * 100);
+      csv += `${shape},${s.yes},${s.progress},${s.unset},${s.total},${pct}%\n`;
+    });
+    csv += `\n`;
+  }
+
+  writeShapeSection('ESSENTIAL TECHNIQUE — BY SHAPE', getShapeStats('essential'));
+  writeShapeSection('MORE TECHNIQUE — BY SHAPE', getShapeStats('more'));
+
+  const safeName = name.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `caged_audit_${safeName}_${date}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ============ INIT ============
+document.getElementById('exportBtn').addEventListener('click', exportResults);
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (confirm('Reset all your responses? This cannot be undone.')) {
+    state = {};
+    CATEGORIES.forEach(c => state[c.id] = {});
+    saveState();
+    renderAll();
+  }
+});
+document.getElementById('studentName').addEventListener('input', e => {
+  localStorage.setItem(NAME_KEY, e.target.value);
+});
+
+loadState();
+renderAll();
+</script>
+</body>
+</html>

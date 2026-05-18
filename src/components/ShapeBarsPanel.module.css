@@ -1,0 +1,49 @@
+.shapeBars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 110px 1fr 56px;
+  align-items: center;
+  gap: 14px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.track {
+  height: 22px;
+  background: var(--unset-bg);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  border: 1px solid var(--line);
+}
+
+.segYes {
+  height: 100%;
+  background: var(--yes);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.segProgress {
+  height: 100%;
+  background: var(--progress);
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pct {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: right;
+}
